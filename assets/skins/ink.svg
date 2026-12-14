@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120">
+  <title>墨夜</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#303646"/><stop offset="1" stop-color="#4c5467"/>
+    </linearGradient>
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="320" height="120" fill="url(#sky)"/>
+  <g fill="#d8cdad">
+    <path d="M251 19c-6 7 -6 17 2 23c5 4 11 4 17 2c-4 7 -15 10 -23 5c-10 -5 -12 -17 -5 -25q4 -4 9 -5Z"/>
+    <circle cx="173" cy="32" r=".8"/><circle cx="201" cy="23" r=".65"/>
+    <circle cx="213" cy="48" r=".8"/><circle cx="234" cy="12" r="1"/>
+    <circle cx="278" cy="18" r=".7"/><circle cx="301" cy="31" r="1"/>
+    <circle cx="285" cy="51" r=".7"/><circle cx="183" cy="59" r=".7"/>
+    <path d="M223 27l.8 2.8l2.4 .8l-2.4 .8l-.8 2.9l-.8 -2.9l-2.4 -.8l2.4 -.8Z"/>
+  </g>
+  <path d="M84 120Q105 117 119 110q31 -2 58 -19q20 -14 37 -17q16 -5 33 0q25 5 41 0q13 -4 32 -15v61H84Z" fill="#626b7e"/>
+  <path d="M110 120Q120 119 130 118q37 -2 62 -13q22 -9 36 -11q26 -4 46 -18q27 -18 46 -19v63H110Z" fill="#505b6c"/>
+  <path d="M0 120q97 -1 144 -8q40 -7 63 -7q29 1 54 -11q38 -18 59 -17v43Z" fill="#374453"/>
+  <g fill="none" stroke="#a8adad" stroke-linecap="round" opacity=".5" stroke-width=".85">
+    <path d="M222 105q13 1 21 -1m6 -1l9 -2M191 112q10 1 17 0m18 2q20 0 34 -3"/>
+  </g>
+  <rect width="320" height="120" filter="url(#paper)" opacity=".10"/>
+</svg>

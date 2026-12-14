@@ -1,0 +1,263 @@
+.ts-install {
+  --install-ink: #253e32;
+  --install-accent: #356349;
+  --install-muted: #58665c;
+  box-sizing: border-box;
+  width: min(550px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: clamp(20px, 4vw, 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d5dacd;
+  border-radius: 20px;
+  color: var(--install-ink);
+  background: #fcfcf7;
+  box-shadow: 0 24px 80px #102f2633;
+  font: 14px/1.65 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-align: left;
+}
+
+.ts-install::backdrop {
+  background: rgb(25 42 32 / 38%);
+  backdrop-filter: blur(3px);
+}
+
+body:has(.ts-install[open]) {
+  overflow: hidden;
+}
+
+.ts-install :is(a, button, summary):focus-visible {
+  outline: 2px solid #52805b;
+  outline-offset: 3px;
+}
+
+.ts-install-head,
+.ts-install-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ts-install-head h2 {
+  margin: 0;
+  color: var(--install-ink);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+
+.ts-install-head p {
+  margin: 6px 0 0;
+  color: var(--install-muted);
+  font-size: 13px;
+}
+
+.ts-install .ts-install-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin: -4px -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--install-muted);
+  background: transparent;
+  cursor: pointer;
+  font: 300 24px/1 system-ui, sans-serif;
+}
+
+.ts-install-close:hover,
+.ts-install-options summary:hover {
+  background: #eaf0e4;
+}
+
+.ts-install-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  margin: 22px 0;
+  padding: 4px;
+  border: 1px solid #dce1d4;
+  border-radius: 11px;
+  background: #f0f3eb;
+}
+
+.ts-install-tabs button {
+  height: 36px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--install-muted);
+  background: transparent;
+  font: 550 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.ts-install-tabs button[aria-selected="true"] {
+  color: var(--install-accent);
+  background: #fff;
+  box-shadow: 0 1px 5px #2536271c;
+}
+
+.ts-install-steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  counter-reset: steps;
+  list-style: none;
+}
+
+.ts-install-steps > li {
+  position: relative;
+  min-height: 24px;
+  margin: 0;
+  padding-left: 35px;
+  counter-increment: steps;
+}
+
+.ts-install-steps > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  color: var(--install-accent);
+  background: #e5ecdd;
+  font: 600 12px/1 system-ui, sans-serif;
+  content: counter(steps);
+}
+
+.ts-install-steps strong {
+  color: var(--install-ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ts-install-steps p,
+.ts-install-options p {
+  margin: 3px 0 0;
+  color: var(--install-muted);
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.ts-install :is(kbd, code) {
+  padding: 1px 3px;
+  border: 0;
+  border-radius: 3px;
+  color: #35553c;
+  background: #edf0e7;
+  font: .9em/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.ts-install-options {
+  margin-top: 16px;
+  border-block: 1px solid #e0e5d9;
+}
+
+.ts-install-options summary {
+  padding: 9px 5px;
+  color: var(--install-accent);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ts-install-options p {
+  margin: 0 6px 12px;
+}
+
+.ts-install-footer {
+  align-items: center;
+  margin-top: 18px;
+}
+
+.ts-install-client {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: var(--install-accent);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.ts-install-client:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ts-install-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--install-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ts-install-download:hover {
+  background: #2a503a;
+}
+
+@media (max-width: 430px) {
+  .ts-install {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .ts-install-tabs {
+    gap: 0;
+    margin: 14px 0;
+    grid-template-columns: 1fr 1.28fr .85fr 1.16fr .7fr;
+  }
+
+  .ts-install-tabs button {
+    font-size: 12px;
+    height: 40px;
+    padding-inline: 0;
+  }
+
+  .ts-install-head h2 { font-size: 21px; }
+  .ts-install-steps { gap: 11px; }
+  .ts-install-steps > li { padding-left: 31px; }
+  .ts-install-footer {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .ts-install-download { padding-inline: 10px; gap: 4px; }
+  .ts-install-client { font-size: 12px; }
+}
+@media (min-height: 490px) {
+  .ts-install[open] { display: flex; flex-direction: column; }
+  .ts-install-head, .ts-install-tabs, .ts-package-state, .ts-install-footer { flex: none; }
+  #ts-install-panel { overflow-y: auto; overscroll-behavior: contain; }
+}
+
+@media (max-width: 350px) {
+  .ts-install { width: calc(100vw - 16px); padding-inline: 12px; }
+  .ts-install-head p { font-size: 12px; }
+  .ts-install-tabs button { font-size: 11px; }
+}
+
+.ts-package-state { margin: 12px 0 0; color: var(--install-muted); font-size: 12px; }
+.ts-install-download[aria-disabled="true"] { opacity: .55; cursor: wait; }

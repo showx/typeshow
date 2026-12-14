@@ -1,0 +1,33 @@
+[data-skin="bamboo"] {
+  --skin-background: #f0f3db;
+  --skin-surface: #fafbf2;
+  --skin-foreground: #354c40;
+  --skin-accent: #56744f;
+  --skin-art: url("./bamboo.svg");
+}
+
+[data-skin="dusk"] {
+  --skin-background: #e8e1ee;
+  --skin-surface: #f8f5fb;
+  --skin-foreground: #50465b;
+  --skin-accent: #796589;
+  --skin-art: url("./dusk.svg");
+}
+
+[data-skin="peach"] {
+  --skin-background: #f8eadd;
+  --skin-surface: #fff9f3;
+  --skin-foreground: #694c44;
+  --skin-accent: #9c6256;
+  --skin-art: url("./peach.svg");
+}
+
+[data-skin="ink"] {
+  --skin-background: #303646;
+  --skin-surface: #3c4352;
+  --skin-foreground: #f0ede4;
+  --skin-accent: #d3c5a1;
+  --skin-art: url("./ink.svg");
+}
+
+.skin-art { background-image: var(--skin-art); }

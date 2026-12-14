@@ -1,0 +1,4 @@
+patch:
+  "schema_list/+":
+    - schema: typeshow_pinyin
+    - schema: typeshow_wubi86

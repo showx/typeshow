@@ -1,0 +1,17 @@
+{
+  "name": "typeshow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node web.mjs",
+    "start": "node web.mjs",
+    "test": "node --test",
+    "test:mobile": "node --test tests/mobile.mjs",
+    "build": "node web.mjs --build",
+    "preview": "node web.mjs --preview"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

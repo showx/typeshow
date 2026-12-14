@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>竹序输入法 · 输入工作台</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/skins/palette.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./install.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-skin="bamboo">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#workspace" aria-label="竹序输入法首页"><img src="./assets/logo.svg" alt="" width="40" height="40"><strong>竹序输入法</strong></a>
+    <nav class="primary-nav" aria-label="主导航">
+      <a href="#workspace" data-view="workspace" class="active"><i data-icon="dashboard"></i>输入工作台</a>
+      <a href="#replies" data-view="replies"><i data-icon="messages"></i>快速回复</a>
+      <a href="#skins" data-view="skins"><i data-icon="palette"></i>皮肤中心</a>
+    </nav>
+    <div class="header-actions">
+      <button class="guide-button" id="guide" aria-label="使用指南" title="使用指南"><i data-icon="book"></i><span>使用指南</span></button>
+      <button class="primary-button install-btn" id="install"><i data-icon="download"></i><span>安装输入法</span></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section id="workspace-view" class="view">
+    <div class="hero">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="engine-status" role="status"><span class="status-dot"></span><span id="engine-status">正在加载词库</span></div>
+        <h1>输入工作台</h1>
+        <p>试写文字，调用常用短语，定制你的输入体验。</p>
+      </div>
+    </div>
+    <div class="workspace-grid">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-header">
+          <h2 id="input-title"><i data-icon="keyboard"></i>输入体验</h2>
+          <div class="mode-switch" id="mode-switch" aria-label="输入方案"><button data-mode="pinyin" class="is-active" aria-pressed="true">拼音</button><button data-mode="wubi" aria-pressed="false">五笔</button></div>
+        </div>
+        <div class="editor-frame">
+          <textarea id="editor" aria-label="试打输入框" placeholder="在这里输入，试试你的第一句话…" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+          <div class="editor-tools">
+            <span class="count"><span id="character-count">0</span><span id="count-unit"> 字</span></span>
+            <div class="tool-group">
+              <button id="language-toggle" title="切换中英文" aria-label="切换中英文">中</button>
+              <span class="tiny-divider"></span>
+              <button id="copy-text" title="复制文字" aria-label="复制文字"><i data-icon="copy"></i></button>
+              <button id="clear-text" title="清空文字" aria-label="清空文字"><i data-icon="trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="candidate-bar">
+          <div class="candidate-top">
+            <span class="candidate-label" id="candidate-label">候选词</span>
+            <span id="candidate-code" dir="auto">ni</span>
+            <button type="button" id="cancel-code" aria-label="取消当前编码" hidden>取消</button>
+            <div class="paging"><button id="page-prev" aria-label="上一页候选词"><i data-icon="left"></i></button><span id="page-indicator">1/1</span><button id="page-next" aria-label="下一页候选词"><i data-icon="right"></i></button></div>
+          </div>
+          <div id="candidate-list" aria-label="候选词"></div>
+        </div>
+        <div class="keyboard-hints"><span><kbd>Space</kbd> 首选上屏</span><span><kbd>1–5</kbd> 选择候选</span><span><kbd>−</kbd> <kbd>+</kbd> 翻页</span></div>
+        <p class="touch-hint">用英文键盘试打，左右滑动候选栏，点选上屏。</p>
+      </section>
+      <section class="panel replies-panel" aria-labelledby="replies-title">
+        <div class="panel-header"><h2 id="replies-title"><i data-icon="messages"></i>快速回复</h2><a href="#replies" class="text-link">管理<i data-icon="right"></i></a></div>
+        <div id="quick-filters" class="filters" aria-label="短语分类"></div>
+        <div id="quick-list" class="quick-list"></div>
+        <button id="add-quick" class="add-quick"><i data-icon="plus"></i>添加短语</button>
+      </section>
+    </div>
+    <section class="skin-section" aria-labelledby="skin-title">
+      <div class="section-header"><h2 id="skin-title"><i data-icon="palette"></i>外观皮肤</h2><a href="#skins" class="text-link">皮肤中心<i data-icon="right"></i></a></div>
+      <div class="skin-grid" id="skin-grid"></div>
+    </section>
+  </section>
+  <section id="replies-view" class="view" hidden>
+    <div class="page-title"><div><h1>快速回复</h1><p>保存常用短语，输入斜杠和简码即可调用。</p></div><div class="page-actions"><button class="outline-button" id="export-replies"><i data-icon="download"></i>导出词典</button><button id="add-reply" class="primary-button"><i data-icon="plus"></i>添加短语</button></div></div>
+    <div class="panel manager"><div class="manager-tools"><div id="manager-filters" class="filters"></div><label class="search"><i data-icon="search"></i><input id="reply-search" placeholder="搜索短语或简码" type="search" aria-label="搜索短语或简码"></label></div><div id="managed-replies"></div></div>
+  </section>
+  <section id="skins-view" class="view" hidden>
+    <div class="page-title"><div><h1>皮肤中心</h1><p>选择一款皮肤，预览输入区与候选栏的配色。</p></div></div>
+    <div class="skin-grid" id="all-skins"></div>
+    <div class="panel skin-demo"><div class="panel-header"><h2><i data-icon="keyboard"></i>效果预览</h2><a class="text-link" href="#workspace">去试打<i data-icon="right"></i></a></div><div class="preview-writing">你好，世界。<span class="preview-caret"></span></div><div class="preview-candidates"><b>ni</b><span><strong>1 你</strong>　2 拟　 3 尼　 4 呢　 5 泥</span></div></div>
+  </section>
+</main>
+<footer class="shell footer"><span><img src="./assets/logo.svg" width="18" height="18" alt="">竹序输入法</span><span><i data-icon="drive"></i>词库与短语保存在本机</span></footer>
+<dialog id="reply-dialog" class="modal" aria-labelledby="form-title">
+  <form id="reply-form">
+    <div class="modal-top"><h2 id="form-title">添加短语</h2><button class="icon-button" type="button" data-close="reply-dialog" aria-label="关闭"><i data-icon="x"></i></button></div>
+    <label class="form-field">回复内容<textarea id="reply-text" required maxlength="500" rows="3" placeholder="输入你经常使用的回复…"></textarea></label>
+    <div class="form-two"><label class="form-field">简码<div class="code-field"><span>/</span><input id="reply-code" required maxlength="20" pattern="[a-z]{1,20}" title="使用 1 至 20 个小写英文字母" placeholder="例如 sd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></div></label><label class="form-field">分类<select id="reply-category"><option>工作</option><option>日常</option></select></label></div>
+    <div class="form-note">输入 / 和简码后，按空格插入回复。</div><p id="form-error" class="error" role="alert"></p>
+    <div class="modal-actions"><button class="outline-button" type="button" data-close="reply-dialog">取消</button><button class="primary-button" type="submit">保存短语</button></div>
+  </form>
+</dialog>
+<dialog id="delete-dialog" class="modal compact" aria-label="删除短语"><div class="modal-top"><h2>删除短语？</h2><button class="icon-button" data-close="delete-dialog" aria-label="关闭"><i data-icon="x"></i></button></div><p id="delete-preview"></p><div class="modal-actions"><button class="outline-button" data-close="delete-dialog">取消</button><button class="danger-button" id="confirm-delete">删除</button></div></dialog>
+<dialog id="help-dialog" class="modal" aria-label="使用指南">
+  <div class="modal-top"><h2>使用指南</h2><button class="icon-button" data-close="help-dialog" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <p>用英文键盘试打，点候选词上屏。手机上可左右滑动查看长候选，点「取消」撤回当前编码。也可以直接粘贴文字，或使用设备上的中文输入法。</p>
+  <dl class="help-list"><dt>拼音</dt><dd>输入 <kbd>nihao</kbd>，按空格得到「你好」。</dd><dt>五笔 86</dt><dd>切换为五笔，输入 <kbd>wqvb</kbd> 得到「你好」。</dd><dt>快速回复</dt><dd>点击常用短语，或输入 <kbd>/</kbd> 和已保存的简码。</dd><dt>选词</dt><dd><kbd>1–5</kbd> 选词，<kbd>−</kbd> <kbd>+</kbd> 翻页，<kbd>Esc</kbd> 取消编码，<kbd>Enter</kbd> 提交原码。</dd></dl>
+  <div class="modal-actions"><button class="primary-button" data-close="help-dialog">知道了</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

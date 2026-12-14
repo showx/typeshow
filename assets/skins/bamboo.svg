@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120">
+  <title>青竹</title>
+  <defs>
+    <linearGradient id="wash" x1="0" x2="1" y1=".1" y2=".9" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f0f3db"/><stop offset="1" stop-color="#c5d6af"/>
+    </linearGradient>
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="leaf" d="M0 0C11 -8 25 -9 36 -7C27 -2 12 3 0 0Z"/>
+    <g id="sprig">
+      <path d="M0 0Q24 -7 55 -27" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <use href="#leaf" transform="translate(6 -2) rotate(-52) scale(.8)"/>
+      <use href="#leaf" transform="translate(12 -4) rotate(25) scale(.84)"/>
+      <use href="#leaf" transform="translate(21 -8) rotate(-53) scale(.68)"/>
+      <use href="#leaf" transform="translate(32 -14) rotate(15) scale(.72)"/>
+      <use href="#leaf" transform="translate(40 -18) rotate(-32) scale(.7)"/>
+    </g>
+  </defs>
+  <rect width="320" height="120" fill="url(#wash)"/>
+  <g color="#879e76" fill="currentColor" opacity=".35">
+    <path d="M292 137Q279 79 269 -8M279 64Q256 35 237 25" stroke="currentColor" stroke-width="2" fill="none"/>
+    <use href="#sprig" transform="translate(279 64) rotate(-127) scale(.94)"/>
+    <use href="#sprig" transform="translate(273 20) rotate(-12) scale(.88)"/>
+    <use href="#sprig" transform="translate(283 89) rotate(-22) scale(.86)"/>
+  </g>
+  <path d="M238 129Q260 68 288 -13L293 -14Q266 70 245 130Z" fill="#728e65"/>
+  <path d="M244 127Q266 62 289 -10" fill="none" stroke="#9eb38b" stroke-width="1.8"/>
+  <g stroke="#5d7855" stroke-linecap="round" fill="none">
+    <path d="M249 99l7 2M261 64l7 2M274 26l7 2" stroke-width="2.7"/>
+    <path d="M252 99Q228 68 202 63M263 65Q281 45 309 36M277 27Q258 6 244 -2" stroke-width="1.7"/>
+  </g>
+  <g color="#67845e" fill="currentColor">
+    <use href="#sprig" transform="translate(237 82) rotate(-131) scale(1.02 .96)"/>
+    <use href="#sprig" transform="translate(216 67) rotate(179) scale(.8 .68)"/>
+    <use href="#sprig" transform="translate(277 52) rotate(16) scale(.95 .91)"/>
+    <use href="#sprig" transform="translate(265 14) rotate(-117) scale(.8)"/>
+  </g>
+  <g color="#496f51" fill="currentColor">
+    <path d="M292 127Q310 92 324 46" fill="none" stroke="currentColor" stroke-width="2"/>
+    <use href="#sprig" transform="translate(309 90) rotate(-112) scale(.76)"/>
+    <use href="#sprig" transform="translate(301 110) rotate(172) scale(.72)"/>
+    <use href="#leaf" transform="translate(203 46) rotate(-139) scale(.76 .8)"/>
+  </g>
+  <rect width="320" height="120" filter="url(#paper)" opacity=".085"/>
+</svg>

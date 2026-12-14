@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120">
+  <title>暮山</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".9" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ede7f2"/><stop offset="1" stop-color="#d5c7e4"/>
+    </linearGradient>
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="320" height="120" fill="url(#sky)"/>
+  <circle cx="264" cy="35" r="18" fill="#f3d9b8"/>
+  <g fill="none" stroke="#f8f2f8" stroke-linecap="round" opacity=".72">
+    <path d="M198 31h24m4 0h8M276 50h20m4 0h6M180 64h21"/>
+  </g>
+  <path d="M112 112Q136 101 148 96Q161 92 176 77Q190 61 203 53Q209 50 215 54Q232 63 252 73Q268 82 291 87L320 90V120H112Z" fill="#c6bdd6"/>
+  <path d="M158 120Q188 104 212 91Q231 80 248 62Q264 44 274 42Q281 42 295 52Q309 61 324 65V121Z" fill="#ada0c3"/>
+  <path d="M0 120Q58 119 95 113Q131 108 156 96Q171 89 188 77Q195 73 204 76Q223 83 234 88Q255 98 272 100Q294 102 322 98V121Z" fill="#9b91b6"/>
+  <path d="M151 121Q201 115 236 103Q256 96 280 83Q298 74 320 63V121Z" fill="#807899"/>
+  <path d="M209 120Q242 111 269 100Q291 91 319 75M289 103l31 -13" stroke="#b6abc7" stroke-width=".8" opacity=".55" fill="none"/>
+  <g fill="none" stroke="#8c7d9d" stroke-width="1.15" stroke-linecap="round" opacity=".8">
+    <path d="M221 25q3 -1.5 6 2q2 -4 5 -4M233 20q2 -.5 4 2q1 -3 4 -3"/>
+  </g>
+  <rect width="320" height="120" filter="url(#paper)" opacity=".11"/>
+</svg>
